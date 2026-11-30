@@ -290,8 +290,8 @@ const $ = id => document.getElementById(id);
 const dlg = $('theatre'), film = $('film'), cards = [...document.querySelectorAll('.card')];
 let cur = -1;
 
-// the videos may sit in a folder named v, or loose beside this page; the first place that works is remembered
-const PLACES = [n => 'v/' + n + '.mp4', n => n + '.mp4', n => 'wish-' + n + '.mp4', n => 'videos/' + n + '.mp4'];
+// the videos may sit loose beside this page, or in a folder named v; the first place that works is remembered
+const PLACES = [n => n + '.mp4', n => 'v/' + n + '.mp4', n => 'wish-' + n + '.mp4', n => 'videos/' + n + '.mp4'];
 let place = 0, tried = 0, wantPlay = false, queue = false;
 function load() { const p = film.play.bind(film); film.src = PLACES[place](WISHES[cur].n); if (wantPlay) { const r = p(); if (r && r.catch) r.catch(() => {}); } }
 film.addEventListener('error', () => {
