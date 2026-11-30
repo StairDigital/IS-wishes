@@ -72,30 +72,22 @@ h1 { font-family: var(--script); font-weight: 400; font-size: clamp(64px, 12.5vw
 /* the theatre */
 dialog { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: rgba(10, 8, 12, .94); color: var(--paper); overflow: hidden; }
 dialog::backdrop { background: rgba(10, 8, 12, .9); }
-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); align-items: center; gap: clamp(20px, 4vw, 64px); padding: clamp(16px, 4vh, 44px) var(--gut); animation: rise .45s cubic-bezier(.2, .7, .2, 1); }
+dialog[open] { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: clamp(8px, 2vw, 28px); padding: clamp(14px, 3vh, 30px) clamp(12px, 2.4vw, 36px); animation: rise .45s cubic-bezier(.2, .7, .2, 1); }
 @keyframes rise { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
-.screen { min-width: 0; height: 100%; min-height: 0; display: grid; place-items: center; }
+.screen { grid-column: 2; min-width: 0; height: 100%; min-height: 0; display: grid; place-items: center; }
 #film { display: block; max-width: 100%; box-sizing: border-box; background: #000; border: clamp(4px, .5vw, 7px) solid var(--paper); border-radius: 3px; box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
-.t-cap { display: grid; gap: 10px; align-content: center; }
-.t-cap .count { color: var(--rose); font-variant-numeric: tabular-nums; }
-.t-cap h2 { font-size: clamp(30px, 3.2vw, 46px); }
-.t-cap .line { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; color: var(--paper-dim); }
-.t-nav { display: flex; gap: 10px; margin-top: clamp(10px, 3vh, 28px); flex-wrap: wrap; }
-.t-nav button, .close { cursor: pointer; background: none; border: 1px solid rgba(246, 239, 230, .38); border-radius: 999px; padding: 11px 18px 10px; transition: border-color .25s, color .25s; }
-.t-nav button:hover, .close:hover { border-color: var(--rose); color: var(--rose); }
-.t-nav button:disabled { opacity: .3; cursor: default; border-color: rgba(246, 239, 230, .38); color: inherit; }
-.close { position: absolute; right: var(--gut); top: clamp(12px, 3vh, 28px); z-index: 2; background: rgba(10, 8, 12, .6); }
-.auto { display: flex; align-items: center; gap: 10px; margin-top: 6px; color: var(--paper-dim); cursor: pointer; font-size: 17px; }
-.auto input { accent-color: var(--rose); width: 16px; height: 16px; margin: 0; }
+.miss { max-width: 22em; text-align: center; font-size: 20px; line-height: 1.3; color: var(--paper-dim); }
+.ic { cursor: pointer; width: 52px; height: 52px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 8, 12, .6); border: 1px solid rgba(246, 239, 230, .38); transition: border-color .25s, color .25s, opacity .25s; }
+.ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic:hover { border-color: var(--rose); color: var(--rose); }
+.ic:disabled { opacity: .25; cursor: default; border-color: rgba(246, 239, 230, .38); color: inherit; }
+.prev { grid-column: 1; grid-row: 1; } .next { grid-column: 3; grid-row: 1; }
+.close { position: absolute; right: clamp(12px, 2.4vw, 36px); top: clamp(12px, 3vh, 28px); z-index: 2; }
 
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
-  dialog[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 14px; padding: 58px 16px 18px; align-items: stretch; }
-  .screen { height: auto; align-self: center; }
-  .t-cap { gap: 4px; }
-  .t-cap h2 { font-size: 26px; }
-  .t-cap .line { font-size: 17px; }
-  .t-nav { margin-top: 8px; }
-  .t-nav button { padding: 9px 14px 8px; }
+  dialog[open] { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; padding: 72px 14px 18px; }
+  .screen { grid-column: 1 / -1; grid-row: 1; }
+  .prev { grid-column: 1; grid-row: 2; justify-self: end; } .next { grid-column: 2; grid-row: 2; justify-self: start; }
   .play { width: 42px; height: 42px; left: 10px; bottom: 10px; }
   .play svg { width: 16px; height: 16px; }
   .dur { right: 10px; bottom: 13px; }
@@ -116,7 +108,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
   <ul class="wall" id="wall">
     <li class="card wide">
       <button class="poster" type="button" data-i="0" aria-label="Play wish 1: Two smiles, one sofa">
-        <img src="p/01.jpg" alt="" width="960" height="540" decoding="async">
+        <img src="p/01.jpg" onerror="this.onerror=null;this.src='01.jpg'" alt="" width="960" height="540" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:53</span>
       </button>
@@ -128,7 +120,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="1" aria-label="Play wish 2: From under the evening sky">
-        <img src="p/02.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/02.jpg" onerror="this.onerror=null;this.src='02.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:26</span>
       </button>
@@ -140,7 +132,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="2" aria-label="Play wish 3: In their own words">
-        <img src="p/03.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/03.jpg" onerror="this.onerror=null;this.src='03.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:55</span>
       </button>
@@ -152,7 +144,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="3" aria-label="Play wish 4: With the biggest smile">
-        <img src="p/04.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/04.jpg" onerror="this.onerror=null;this.src='04.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">1:36</span>
       </button>
@@ -164,7 +156,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="4" aria-label="Play wish 5: Between stops">
-        <img src="p/05.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/05.jpg" onerror="this.onerror=null;this.src='05.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:18</span>
       </button>
@@ -176,7 +168,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="5" aria-label="Play wish 6: Close to the camera">
-        <img src="p/06.jpg" alt="" width="536" height="960" decoding="async">
+        <img src="p/06.jpg" onerror="this.onerror=null;this.src='06.jpg'" alt="" width="536" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:33</span>
       </button>
@@ -188,7 +180,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="6" aria-label="Play wish 7: Chin in hand">
-        <img src="p/07.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/07.jpg" onerror="this.onerror=null;this.src='07.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:22</span>
       </button>
@@ -200,7 +192,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card wide">
       <button class="poster" type="button" data-i="7" aria-label="Play wish 8: From the office chair">
-        <img src="p/08.jpg" alt="" width="960" height="540" decoding="async">
+        <img src="p/08.jpg" onerror="this.onerror=null;this.src='08.jpg'" alt="" width="960" height="540" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">1:31</span>
       </button>
@@ -212,7 +204,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="8" aria-label="Play wish 9: A few words, close up">
-        <img src="p/09.jpg" alt="" width="536" height="960" decoding="async">
+        <img src="p/09.jpg" onerror="this.onerror=null;this.src='09.jpg'" alt="" width="536" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:41</span>
       </button>
@@ -224,7 +216,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="9" aria-label="Play wish 10: A wish in seven seconds">
-        <img src="p/10.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/10.jpg" onerror="this.onerror=null;this.src='10.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:07</span>
       </button>
@@ -236,7 +228,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="10" aria-label="Play wish 11: Shoulder to shoulder">
-        <img src="p/11.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/11.jpg" onerror="this.onerror=null;this.src='11.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:13</span>
       </button>
@@ -248,7 +240,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="11" aria-label="Play wish 12: From a comfortable corner">
-        <img src="p/12.jpg" alt="" width="540" height="960" decoding="async">
+        <img src="p/12.jpg" onerror="this.onerror=null;this.src='12.jpg'" alt="" width="540" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:49</span>
       </button>
@@ -260,7 +252,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="12" aria-label="Play wish 13: A wave and a wish">
-        <img src="p/13.jpg" alt="" width="542" height="960" decoding="async">
+        <img src="p/13.jpg" onerror="this.onerror=null;this.src='13.jpg'" alt="" width="542" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:09</span>
       </button>
@@ -272,7 +264,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="13" aria-label="Play wish 14: Three on a sofa">
-        <img src="p/14.jpg" alt="" width="536" height="960" decoding="async">
+        <img src="p/14.jpg" onerror="this.onerror=null;this.src='14.jpg'" alt="" width="536" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:21</span>
       </button>
@@ -284,7 +276,7 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
     </li>
     <li class="card">
       <button class="poster" type="button" data-i="14" aria-label="Play wish 15: Straight to her">
-        <img src="p/15.jpg" alt="" width="536" height="960" decoding="async">
+        <img src="p/15.jpg" onerror="this.onerror=null;this.src='15.jpg'" alt="" width="536" height="960" decoding="async">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="dur caps">0:49</span>
       </button>
@@ -303,60 +295,57 @@ dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px
 </div>
 
 <dialog id="theatre" aria-label="Birthday wish">
-  <button class="close caps" id="close" type="button">Close</button>
-  <div class="screen"><video id="film" controls playsinline preload="metadata"></video></div>
-  <div class="t-cap">
-    <p class="count caps" id="t-count">Wish 01 of 15</p>
-    <h2 id="t-title"></h2>
-    <p class="line" id="t-line"></p>
-    <div class="t-nav">
-      <button class="caps" id="prev" type="button">Previous</button>
-      <button class="caps" id="next" type="button">Next</button>
-    </div>
-    <label class="auto" for="auto"><input type="checkbox" id="auto"> Play the next one automatically</label>
-  </div>
+  <button class="ic close" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="ic prev" id="prev" type="button" aria-label="Previous wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <div class="screen"><video id="film" controls playsinline preload="metadata"></video><p class="miss" id="miss" hidden>This video file was not found. Upload the videos next to this page, either in a folder named v or loose beside index.html.</p></div>
+  <button class="ic next" id="next" type="button" aria-label="Next wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 </dialog>
 
 <script>
-// To change a caption, edit the text inside the page above (each card has a title and a line) and the matching entry here.
-const WISHES = [{"n": "01", "t": "Two smiles, one sofa", "l": "A message from two of them together, side by side at home.", "d": "0:53", "w": 960, "h": 540}, {"n": "02", "t": "From under the evening sky", "l": "A birthday message recorded outdoors, straight to the camera.", "d": "0:26", "w": 540, "h": 960}, {"n": "03", "t": "In their own words", "l": "A birthday message recorded at home, one to one with the camera.", "d": "0:55", "w": 540, "h": 960}, {"n": "04", "t": "With the biggest smile", "l": "The longest of them all: a cheerful message of a minute and a half.", "d": "1:36", "w": 540, "h": 960}, {"n": "05", "t": "Between stops", "l": "A message recorded from the car, suited up and on the way.", "d": "0:18", "w": 540, "h": 960}, {"n": "06", "t": "Close to the camera", "l": "A birthday message recorded at home, spoken straight to her.", "d": "0:33", "w": 536, "h": 960}, {"n": "07", "t": "Chin in hand", "l": "A relaxed message recorded at home.", "d": "0:22", "w": 540, "h": 960}, {"n": "08", "t": "From the office chair", "l": "A longer message, recorded at a desk.", "d": "1:31", "w": 960, "h": 540}, {"n": "09", "t": "A few words, close up", "l": "Spoken close to the camera, recorded at home.", "d": "0:41", "w": 536, "h": 960}, {"n": "10", "t": "A wish in seven seconds", "l": "The shortest of them all: a quick wish, straight to the point.", "d": "0:07", "w": 540, "h": 960}, {"n": "11", "t": "Shoulder to shoulder", "l": "A joint message from two of them, recorded together on the sofa.", "d": "0:13", "w": 540, "h": 960}, {"n": "12", "t": "From a comfortable corner", "l": "A message recorded at home, leaning back and smiling.", "d": "0:49", "w": 540, "h": 960}, {"n": "13", "t": "A wave and a wish", "l": "It opens with a wave: nine seconds, recorded at home.", "d": "0:09", "w": 542, "h": 960}, {"n": "14", "t": "Three on a sofa", "l": "A message from three of them together, waving to the camera.", "d": "0:21", "w": 536, "h": 960}, {"n": "15", "t": "Straight to her", "l": "A birthday message recorded at home, one to one with the camera.", "d": "0:49", "w": 536, "h": 960}];
+const WISHES = [{"n": "01", "w": 960, "h": 540}, {"n": "02", "w": 540, "h": 960}, {"n": "03", "w": 540, "h": 960}, {"n": "04", "w": 540, "h": 960}, {"n": "05", "w": 540, "h": 960}, {"n": "06", "w": 536, "h": 960}, {"n": "07", "w": 540, "h": 960}, {"n": "08", "w": 960, "h": 540}, {"n": "09", "w": 536, "h": 960}, {"n": "10", "w": 540, "h": 960}, {"n": "11", "w": 540, "h": 960}, {"n": "12", "w": 540, "h": 960}, {"n": "13", "w": 542, "h": 960}, {"n": "14", "w": 536, "h": 960}, {"n": "15", "w": 536, "h": 960}];
 const $ = id => document.getElementById(id);
 const dlg = $('theatre'), film = $('film'), cards = [...document.querySelectorAll('.card')];
 let cur = -1;
 
+// the videos may sit in a folder named v, or loose beside this page; the first place that works is remembered
+const PLACES = [n => 'v/' + n + '.mp4', n => n + '.mp4', n => 'wish-' + n + '.mp4', n => 'videos/' + n + '.mp4'];
+let place = 0, tried = 0, wantPlay = false, queue = false;
+function load() { const p = film.play.bind(film); film.src = PLACES[place](WISHES[cur].n); if (wantPlay) { const r = p(); if (r && r.catch) r.catch(() => {}); } }
+film.addEventListener('error', () => {
+  if (cur < 0 || !film.getAttribute('src')) return;
+  if (++tried < PLACES.length) { place = (place + 1) % PLACES.length; load(); }
+  else { film.hidden = true; $('miss').hidden = false; }
+});
 function show(i, play) {
-  cur = i; const w = WISHES[i];
-  film.poster = 'p/' + w.n + '.jpg'; film.src = 'v/' + w.n + '.mp4';
-  $('t-count').textContent = 'Wish ' + w.n + ' of ' + WISHES.length;
-  $('t-title').textContent = w.t; $('t-line').textContent = w.l;
+  cur = i; tried = 0; wantPlay = !!play; film.hidden = false; $('miss').hidden = true;
+  film.poster = cards[i].querySelector('img').currentSrc || '';
   $('prev').disabled = i === 0; $('next').disabled = i === WISHES.length - 1;
   if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
-  fit();
-  if (play) { const p = film.play(); if (p && p.catch) p.catch(() => {}); }
+  fit(); load();
 }
 // size the video to fill the space it has, whatever its own resolution
 const narrow = matchMedia('(max-width: 820px), (max-aspect-ratio: 1/1)');
 function fit() {
   if (cur < 0 || !dlg.open) return;
   const w = WISHES[cur], box = film.parentElement.getBoundingClientRect(), edge = 2 * parseFloat(getComputedStyle(film).borderTopWidth);
-  const availH = narrow.matches ? innerHeight - 270 : box.height, k = Math.min((box.width - edge) / w.w, (availH - edge) / w.h);
+  const availH = narrow.matches ? innerHeight - 170 : box.height, k = Math.min((box.width - edge) / w.w, (availH - edge) / w.h);
   film.style.width = Math.round(w.w * k + edge) + 'px'; film.style.height = Math.round(w.h * k + edge) + 'px';
 }
 addEventListener('resize', fit);
 function shut() {
-  film.pause(); film.removeAttribute('src'); film.load();
+  queue = false; film.pause(); film.removeAttribute('src'); film.load();
   if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   if (cur >= 0) { const b = cards[cur].querySelector('.poster'); b.focus({ preventScroll: true }); cards[cur].scrollIntoView({ block: 'nearest' }); }
 }
 document.querySelectorAll('.poster').forEach(b => b.addEventListener('click', () => show(+b.dataset.i, true)));
-$('all').addEventListener('click', () => { $('auto').checked = true; show(0, true); });
+$('all').addEventListener('click', () => { queue = true; show(0, true); });
 $('close').addEventListener('click', shut);
 $('prev').addEventListener('click', () => { if (cur > 0) show(cur - 1, true); });
 $('next').addEventListener('click', () => { if (cur < WISHES.length - 1) show(cur + 1, true); });
 dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
 film.addEventListener('play', () => { if (cur >= 0) cards[cur].classList.add('seen'); });
-film.addEventListener('ended', () => { if ($('auto').checked && cur < WISHES.length - 1) show(cur + 1, true); });
+film.addEventListener('ended', () => { if (queue && cur < WISHES.length - 1) show(cur + 1, true); });
 addEventListener('keydown', e => {
   if (!dlg.open || e.target === film) return;
   if (e.key === 'ArrowRight' && cur < WISHES.length - 1) show(cur + 1, true);
